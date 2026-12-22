@@ -2,7 +2,7 @@
 Theme Name: Plastid Child
 Description: قالب فرعي لمنصة plastid.net مبني على جنة.
 Template: jannah-theme/jannah
-Version: 1.9.0
+Version: 1.9.1
 Text Domain: plastid-child
 */
 @font-face{font-family:'Plastid Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;}
@@ -149,7 +149,7 @@ body #footer .wp-block-spacer, body #footer .widget p:empty{display:none;}
 html body.home #content{margin-top:0 !important;padding-top:0 !important;}
 body.home #tie-block_1099{width:100%;margin:0 0 40px !important;}
 body.home #tie-block_1099 .container, body.home #tie-block_1099 .slider-area-inner{max-width:none !important;width:100% !important;margin:0 !important;padding:0 !important;}
-body.home #tie-block_1099 .tie-slick-slider .slide, body.home #tie-block_1099 .main-slider-inner, body.home #tie-block_1099 .tie-slick-slider{height:calc(100vh - 120px) !important;height:calc(100svh - 120px) !important;max-height:none !important;min-height:420px;}
+body.home #tie-block_1099 .tie-slick-slider .slide, body.home #tie-block_1099 .main-slider-inner, body.home #tie-block_1099 .tie-slick-slider{height:calc(100vh - 90px) !important;height:calc(100svh - 90px) !important;max-height:none !important;min-height:420px;}
 body.home #tie-block_1099 .slide{border-radius:0 !important;background-size:cover;background-position:center;}
 body.home #tie-block_1099 .thumb-content{max-width:1170px;margin-inline:auto;padding-inline:20px;}
 html body.home.border-layout #tie-container{margin:0 !important;width:100% !important;}
@@ -183,3 +183,10 @@ body.single .fullwidth-entry-title .entry-header-outer{padding:0 !important;marg
 
 /* خط واحد في كل الموقع (أيقونات القالب مستثناة) */
 html body, html body *:not([class*="tie-icon"]):not(i):not(.fa):not(.dashicons):not(code):not(pre){font-family:var(--pl-font) !important;}
+/* اسم الموقع ومسافة أيقونة البحث كما في النسخة الأولى */
+#theme-header .logo-text{color:var(--brand-color);font-weight:700;}
+@media (min-width:992px){html body #theme-header #logo{margin-left:24px;}}
+@media (max-width:767px){
+body #theme-header #mobile-search-icon, body #theme-header .mobile-component_search{margin-inline-start:14px;}
+body #mobile-header-components-area_2{gap:14px;}
+}
