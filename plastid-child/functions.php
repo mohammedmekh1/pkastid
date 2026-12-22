@@ -114,40 +114,6 @@ add_filter( 'TieLabs/Builder/Block/args', function ( $block ) {
 	return $block;
 } );
 
-/* فهرس تلقائي للمقالات التي فيها ثلاثة عناوين فرعية فأكثر. */
-add_action( 'wp_footer', function () {
-	if ( ! is_singular( 'post' ) ) {
-		return;
-	}
-	wp_print_inline_script_tag( <<<'JS'
-(function () {
-	var entry = document.querySelector('.entry-content');
-	if (!entry) return;
-	var heads = [].filter.call(entry.querySelectorAll('h2, h3'), function (h) {
-		return h.textContent.trim() && !h.closest('.pl-box');
-	});
-	if (heads.length < 3) return;
-	var box = document.createElement('nav');
-	box.className = 'pl-box pl-term';
-	var title = document.createElement('h3');
-	title.textContent = document.documentElement.dir === 'rtl' ? 'في هذه المادة' : 'In this story';
-	var list = document.createElement('ol');
-	heads.forEach(function (h, i) {
-		if (!h.id) h.id = 'sec-' + (i + 1);
-		var link = document.createElement('a');
-		link.href = '#' + h.id;
-		link.textContent = h.textContent.trim();
-		var item = document.createElement('li');
-		item.appendChild(link);
-		list.appendChild(item);
-	});
-	box.append(title, list);
-	entry.prepend(box);
-})();
-JS
-	);
-}, 50 );
-
 /* أزرار المشاركة أسفل المقال. */
 add_filter( 'the_content', function ( $content ) {
 	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
