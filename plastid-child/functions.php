@@ -147,3 +147,27 @@ add_action( 'wp_footer', function () {
 JS
 	);
 }, 50 );
+
+/* أزرار المشاركة أسفل المقال. */
+add_filter( 'the_content', function ( $content ) {
+	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$url   = get_permalink();
+	$u     = rawurlencode( $url );
+	$t     = rawurlencode( html_entity_decode( wp_strip_all_tags( get_the_title() ), ENT_QUOTES, 'UTF-8' ) );
+	$ar    = is_rtl();
+	$links = array(
+		( $ar ? 'واتساب' : 'WhatsApp' ) => "https://wa.me/?text={$t}%20{$u}",
+		( $ar ? 'تلغرام' : 'Telegram' ) => "https://t.me/share/url?url={$u}&text={$t}",
+		'X'                              => "https://x.com/intent/post?url={$u}&text={$t}",
+		( $ar ? 'فيسبوك' : 'Facebook' ) => "https://www.facebook.com/sharer/sharer.php?u={$u}",
+	);
+	$html = '<div class="pl-share"><strong>' . esc_html( $ar ? 'شارك:' : 'Share:' ) . '</strong>';
+	foreach ( $links as $label => $href ) {
+		$html .= '<a href="' . esc_url( $href ) . '" target="_blank" rel="noopener nofollow">' . esc_html( $label ) . '</a>';
+	}
+	$html .= '<button type="button" data-url="' . esc_url( $url ) . '" data-done="' . esc_attr( $ar ? 'نُسخ ✓' : 'Copied ✓' ) . '" onclick="var b=this;navigator.clipboard.writeText(b.dataset.url).then(function(){b.textContent=b.dataset.done})">'
+		. esc_html( $ar ? 'نسخ الرابط' : 'Copy link' ) . '</button></div>';
+	return $content . $html;
+}, 20 );
