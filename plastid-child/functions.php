@@ -64,3 +64,86 @@ add_action( 'init', function () {
 		);
 	}
 } );
+
+/*
+ * منع تكرار المواد بين أقسام الرئيسية: يعرض كل قسم ما لم يظهر أعلاه،
+ * وإذا بقيت له أقل من مادتين يكمل بالأحدث حتى لا يبدو فارغاً.
+ */
+function plastid_block_ids( $block ) {
+	if ( empty( $block['id'] ) ) {
+		return array();
+	}
+	return get_posts(
+		array(
+			'category__in'     => array_map( 'intval', (array) $block['id'] ),
+			'posts_per_page'   => 50,
+			'fields'           => 'ids',
+			'suppress_filters' => false,
+		)
+	);
+}
+
+function plastid_shown( $add = array() ) {
+	static $shown = array();
+	$shown = array_merge( $shown, $add );
+	return $shown;
+}
+
+// الشريط العلوي لا يمر بمرشّح الأقسام، فنسجل مواده هنا.
+add_action( 'TieLabs/Builder/before_block', function ( $block ) {
+	if ( is_front_page() && isset( $block['style'] ) && 0 === strpos( $block['style'], 'slider' ) ) {
+		plastid_shown( array_slice( plastid_block_ids( $block ), 0, max( 1, (int) $block['number'] ) ) );
+	}
+} );
+
+add_filter( 'TieLabs/Builder/Block/args', function ( $block ) {
+	if ( ! is_front_page() || ! empty( $block['posts'] ) || ! empty( $block['pagi'] ) ) {
+		return $block;
+	}
+	$ids = plastid_block_ids( $block );
+	if ( ! $ids ) {
+		return $block;
+	}
+	$fresh = array_values( array_diff( $ids, plastid_shown() ) );
+	if ( count( $fresh ) < 2 ) {
+		$fresh = array_merge( $fresh, array_values( array_diff( $ids, $fresh ) ) );
+	}
+	$chosen = array_slice( $fresh, 0, empty( $block['number'] ) ? 3 : (int) $block['number'] );
+	plastid_shown( $chosen );
+	$block['posts'] = implode( ',', $chosen );
+	return $block;
+} );
+
+/* فهرس تلقائي للمقالات التي فيها ثلاثة عناوين فرعية فأكثر. */
+add_action( 'wp_footer', function () {
+	if ( ! is_singular( 'post' ) ) {
+		return;
+	}
+	wp_print_inline_script_tag( <<<'JS'
+(function () {
+	var entry = document.querySelector('.entry-content');
+	if (!entry) return;
+	var heads = [].filter.call(entry.querySelectorAll('h2, h3'), function (h) {
+		return h.textContent.trim() && !h.closest('.pl-box');
+	});
+	if (heads.length < 3) return;
+	var box = document.createElement('nav');
+	box.className = 'pl-box pl-term';
+	var title = document.createElement('h3');
+	title.textContent = document.documentElement.dir === 'rtl' ? 'في هذه المادة' : 'In this story';
+	var list = document.createElement('ol');
+	heads.forEach(function (h, i) {
+		if (!h.id) h.id = 'sec-' + (i + 1);
+		var link = document.createElement('a');
+		link.href = '#' + h.id;
+		link.textContent = h.textContent.trim();
+		var item = document.createElement('li');
+		item.appendChild(link);
+		list.appendChild(item);
+	});
+	box.append(title, list);
+	entry.prepend(box);
+})();
+JS
+	);
+}, 50 );
