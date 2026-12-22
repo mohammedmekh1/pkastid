@@ -2,7 +2,7 @@
 Theme Name: Plastid Child
 Description: قالب فرعي لمنصة plastid.net مبني على جنة.
 Template: jannah-theme/jannah
-Version: 1.6.0
+Version: 1.7.1
 Text Domain: plastid-child
 */
 @font-face{font-family:'Plastid Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;}
@@ -97,7 +97,6 @@ body.single .fullwidth-entry-title-wrapper .entry-header{max-width:820px;margin-
 body.single .fullwidth-entry-title .entry-title{font-size:clamp(28px,4vw,46px);line-height:1.45;}
 body.single .fullwidth-entry-title .entry-sub-title{font-size:clamp(16px,2vw,21px);}
 body.single .post-content.container-wrapper,
-body.single .about-author.container-wrapper,
 body.single #related-posts.container-wrapper,
 body.single #respond{border:0;box-shadow:none;background:transparent;}
 body.single .entry-content figure{margin:32px 0;}
@@ -108,10 +107,6 @@ body.single .post-shortlink{display:none;}
 .pl-share strong{margin-inline-end:4px;}
 body.single .entry-content .pl-share a, .pl-share button{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid var(--pl-line);border-radius:999px;background:#fff;color:var(--brand-color);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;}
 body.single .entry-content .pl-share a:hover, .pl-share button:hover{background:var(--brand-color);border-color:var(--brand-color);color:#fff;}
-body.single .about-author.container-wrapper{background:var(--pl-paper);border-radius:12px;}
-body.single .about-author .author-avatar{display:none;}
-body.single .about-author .author-info{margin:0 !important;padding:0;}
-body.single .about-author .author-name{font-size:18px;}
 body.single #related-posts .related-item .post-title{font-size:16px;line-height:1.7;}
 body.single #related-posts .post-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;}
 body.single #related-posts .post-thumb{height:auto;}
@@ -167,7 +162,7 @@ body #footer .wp-block-spacer, body #footer .widget p:empty{display:none;}
 html body.home #content{margin-top:0 !important;padding-top:0 !important;}
 body.home #tie-block_1099{width:100%;margin:0 0 40px !important;}
 body.home #tie-block_1099 .container, body.home #tie-block_1099 .slider-area-inner{max-width:none !important;width:100% !important;margin:0 !important;padding:0 !important;}
-body.home #tie-block_1099 .tie-slick-slider .slide, body.home #tie-block_1099 .main-slider-inner, body.home #tie-block_1099 .tie-slick-slider{height:calc(100vh - 78px) !important;height:calc(100svh - 78px) !important;max-height:none !important;min-height:420px;}
+body.home #tie-block_1099 .tie-slick-slider .slide, body.home #tie-block_1099 .main-slider-inner, body.home #tie-block_1099 .tie-slick-slider{height:calc(100vh - 148px) !important;height:calc(100svh - 148px) !important;max-height:none !important;min-height:420px;}
 body.home #tie-block_1099 .slide{border-radius:0 !important;background-size:cover;background-position:center;}
 body.home #tie-block_1099 .thumb-content{max-width:1170px;margin-inline:auto;padding-inline:20px;}
 html body.home.border-layout #tie-container{margin:0 !important;width:100% !important;}
@@ -184,18 +179,8 @@ body #footer .widget li.wp-social-link{font-size:inherit;margin:0 !important;}
 body.rtl #footer ul.wp-block-categories, body.rtl #footer ul.wp-block-categories li{direction:rtl !important;float:none !important;width:100% !important;text-align:right !important;}
 /* مقاس الشعار ومحاذاة روابط التصنيفات */
 html body #theme-header #logo img{width:auto !important;height:56px !important;max-height:56px !important;}
-html body #theme-header #logo{margin-top:8px !important;margin-bottom:8px !important;}
 html body.rtl #footer .wp-block-categories li a{float:none !important;display:inline-block !important;}
 @media (max-width:991px){html body #theme-header #logo img{height:48px !important;max-height:48px !important;}}
-/* ارتفاع الهيدر على الحاسوب */
-@media (min-width:992px){
-html body #theme-header #main-nav, html body #theme-header #main-nav .main-menu-wrapper, html body #theme-header .header-layout-4 #main-nav,
-html body #theme-header #main-nav .menu > li > a, html body #theme-header #main-nav .components > li, html body #theme-header #main-nav .components > li > a,
-html body #theme-header #main-nav .main-menu .menu > li, html body #theme-header #main-nav .main-menu-bar, html body #theme-header #main-nav .header-nav-section{line-height:76px !important;}
-html body #theme-header #main-nav, html body #theme-header #main-nav .main-menu-wrapper{height:auto !important;min-height:0 !important;}
-html body #theme-header #logo{margin-top:10px !important;margin-bottom:10px !important;}
-html body #theme-header #logo img{display:block;}
-}
 /* ===== 1.5: عنوان متوسط وصورة الكاتب ===== */
 /* شريط العناوين */
 body .mag-box-title h3, body .the-global-title h3, body .the-global-title, body .widget-title{border-color:var(--brand-color) !important;}
@@ -205,11 +190,10 @@ body.single .fullwidth-entry-title-wrapper{position:relative !important;top:auto
 body.single .fullwidth-entry-title .entry-header-outer, body.single .fullwidth-entry-title .entry-header{position:static !important;text-align:center !important;margin-inline:auto;padding-block:0;}
 body.single .fullwidth-entry-title .thumb-overlay{background:rgba(8,28,31,.55) !important;}
 body.single .fullwidth-entry-title .single-post-meta{display:none !important;}
-/* صورة الكاتب بجانب النبذة أسفل المقال */
-body.single .about-author .author-avatar{display:block !important;float:right;width:84px;margin:0 0 0 18px;}
-body.single .about-author .author-avatar img{width:84px !important;height:84px !important;object-fit:contain;background:#fff;border:1px solid var(--pl-line);border-radius:50%;padding:8px;}
-body.single .about-author .author-info{margin-right:102px !important;}
-body.single .about-author .author-avatar{margin:0 !important;}
+/* بطاقة الكاتب: إعدادات القالب */
 
 body.single .fullwidth-entry-title .fullwidth-entry-title-wrapper{height:auto !important;min-height:0 !important;display:block !important;padding-bottom:0 !important;}
 body.single .fullwidth-entry-title .entry-header-outer{padding:0 !important;margin:0 !important;}
+/* هيدر المخطط 3: هامش حول الشعار */
+@media (min-width:992px){html body #theme-header #logo{margin-top:16px !important;margin-bottom:16px !important;}}
+@media (max-width:991px){html body.home #tie-block_1099 .tie-slick-slider .slide, html body.home #tie-block_1099 .main-slider-inner, html body.home #tie-block_1099 .tie-slick-slider{height:calc(100svh - 93px) !important;}}
