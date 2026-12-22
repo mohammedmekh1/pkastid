@@ -1,0 +1,15 @@
+/* عناصر المقال: تُستعمل في الموقع وفي محرر ووردبريس */
+.pl-box{margin:30px 0;padding:20px 24px;border-radius:10px;line-height:1.9;}
+.pl-box > :first-child{margin-top:0 !important;}
+.pl-box > :last-child{margin-bottom:0 !important;}
+.pl-box h3{font-size:19px !important;margin:0 0 10px !important;}
+.pl-box ul, .pl-box ol{margin:0;padding-right:20px;}
+.pl-key{background:#eaf2f1;border-top:4px solid #0d5c63;}
+.pl-key ul{list-style:disc;}
+.pl-term{background:#f7f4ee;border:1px solid #e6e0d5;}
+.pl-stat{background:#10292c;color:#fff;text-align:center;}
+.pl-stat p{color:#fff;}
+.pl-stat .pl-num{font-size:44px !important;font-weight:700;line-height:1.3 !important;margin-bottom:6px;}
+.pl-sources{border:1px solid #e6e0d5;font-size:15px;}
+.pl-sources li{font-size:15px !important;overflow-wrap:anywhere;}
+.pl-sources ol{list-style:decimal;}
