@@ -2,7 +2,7 @@
 Theme Name: Plastid Child
 Description: قالب فرعي لمنصة plastid.net مبني على جنة.
 Template: jannah-theme/jannah
-Version: 1.1.1
+Version: 1.2.0
 Text Domain: plastid-child
 */
 @font-face{font-family:'Plastid Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;}
@@ -66,3 +66,81 @@ body #footer #site-info{background:#0b1f22;}
   body .big-posts-box .posts-items li.post-item:not(:first-child) .post-title{font-size:16px;}
   body.single .entry-content, body.single .entry-content p, body.single .entry-content li{font-size:17px;}
 }
+
+/* ===== 1.2: تصميم الرئيسية والمقال ===== */
+/* الرئيسية: أقسام مفتوحة بلا صناديق، يفصلها خط وفراغ */
+body.home .mag-box{margin-bottom:44px;}
+body.home .mag-box .container-wrapper{background:transparent;border:0;box-shadow:none;padding:0;}
+body.home .mag-box-title{margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--pl-line);}
+body.home .mag-box-title h3{font-size:24px;}
+body.home .posts-items .post-cat-wrap,
+body.home .posts-items .meta-author-wrapper,
+body.home .posts-items .more-link,
+body.home .slider-arrow-nav, body.home .tie-slick-dots{display:none !important;}
+body.home .posts-items .post-meta{font-size:12px;margin:8px 0 2px;}
+body.home .posts-items li .post-thumb{display:block;overflow:hidden;border-radius:8px;}
+body.home .posts-items li .post-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .35s;}
+body.home .posts-items li:hover .post-thumb img{transform:scale(1.03);}
+
+/* القصة الرئيسية */
+body.home .main-slider .slide{border-radius:10px;overflow:hidden;}
+body.home .main-slider .thumb-title{font-size:clamp(22px,3vw,38px);line-height:1.5;}
+body.home .main-slider .thumb-overlay{background:linear-gradient(to top,rgba(8,28,31,.92),rgba(8,28,31,0) 65%);}
+
+@media (min-width:768px){
+  body.home .big-posts-box .posts-items{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;margin:0 !important;}
+  body.home .big-posts-box .posts-items:before, body.home .big-posts-box .posts-items:after{display:none;}
+  body.home .big-posts-box .posts-items li.post-item{width:auto !important;float:none;margin:0 !important;padding:0 !important;}
+
+  /* تقارير: مادة كبيرة وبجانبها مادتان */
+  body.home #tie-block_2766 .posts-items{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-content:start;}
+  body.home #tie-block_2766 li.post-item:first-child{grid-row:span 2;}
+  body.home #tie-block_2766 li.post-item:first-child .post-title{font-size:26px;}
+  body.home #tie-block_2766 li.post-item:not(:first-child){display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:start;}
+  body.home #tie-block_2766 li.post-item:not(:first-child) .post-thumb{margin:0;}
+  body.home #tie-block_2766 li.post-item:not(:first-child) .post-thumb img{aspect-ratio:4/3;}
+  body.home #tie-block_2766 li.post-item:not(:first-child) .post-excerpt{display:none;}
+  body.home #tie-block_2766 li.post-item:not(:first-child) .post-title{font-size:17px;}
+  body.home #tie-block_2766 li.post-item:not(:first-child) .post-meta{margin-top:0;}
+
+  /* قسم من مادتين يملأ العرض */
+  body.home .big-posts-box:not(#tie-block_2766) .posts-items:has(> li:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+/* تحقيقات: شريط داكن يميّز العمل الاستقصائي */
+body.home #tie-block_3292{background:#10292c;border-radius:14px;padding:30px 28px 26px;}
+body.home #tie-block_3292 .mag-box-title{border-color:rgba(255,255,255,.14);}
+body.home #tie-block_3292 .mag-box-title h3, body.home #tie-block_3292 .post-title a{color:#fff !important;}
+body.home #tie-block_3292 .post-title a:hover{color:#ffb4a0 !important;}
+body.home #tie-block_3292 .post-excerpt, body.home #tie-block_3292 .post-meta, body.home #tie-block_3292 .post-meta *{color:#bcd0d2 !important;}
+
+/* أصداء: بطاقات بيضاء */
+body.home #tie-block_5121 li.post-item{background:#fff;border:1px solid var(--pl-line);border-radius:10px;padding:14px !important;}
+body.home #tie-block_5121 .post-excerpt{margin-bottom:0;}
+
+/* التذييل */
+body #footer .footer-widget-area{border:0;}
+body #footer .container-wrapper{background:transparent;border:0;box-shadow:none;}
+body #footer h3, body #footer .widget-title{font-size:17px;}
+
+/* المقال */
+body.single .fullwidth-entry-title .thumb-overlay{background:linear-gradient(to top,rgba(8,28,31,.94),rgba(8,28,31,.15) 70%);}
+body.single .single-post-meta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 18px;}
+body.single .single-post-meta > *{margin:0 !important;}
+body.single .single-post-meta .meta-item:before{margin-inline-end:6px;}
+body.single .entry-content > p:first-of-type:not(:empty){font-size:20px;line-height:1.9;}
+body.single .post-content.container-wrapper{border-color:var(--pl-line);border-radius:12px;}
+body.single #related-posts{border-color:var(--pl-line);border-radius:12px;}
+
+@media (max-width:767px){
+  body.home .mag-box{margin-bottom:34px;}
+  body.home #tie-block_3292{padding:20px 16px;}
+  body.home #tie-block_3292 li.post-item:not(:first-child){border-color:rgba(255,255,255,.14) !important;}
+  body.home #tie-block_5121 li.post-item{padding:10px !important;border-top:1px solid var(--pl-line) !important;}
+  body.single .entry-content > p:first-of-type:not(:empty){font-size:18px;}
+  body #theme-header #mobile-search-icon, body #theme-header .mobile-component_search{margin-inline-start:14px;}
+  body #mobile-header-components-area_2{gap:14px;}
+}
+body.home .big-posts-box .posts-items li .post-thumb{height:auto !important;min-height:0 !important;}
+body.home .big-posts-box .posts-items{align-items:start;}
+@media (min-width:768px){body.home #tie-block_2766 .posts-items{grid-template-rows:auto 1fr;}}
