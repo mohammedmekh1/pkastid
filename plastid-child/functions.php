@@ -183,11 +183,6 @@ add_filter( 'get_comments_number', function ( $count, $post_id ) {
 	return 'post' === get_post_type( $post_id ) ? 0 : $count;
 }, 20, 2 );
 
-/* خط العناوين. */
-add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'plastid-headings', 'https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&display=swap', array(), null );
-}, 1000 );
-
 /* صورة حساب plastid: شعار المنصة. */
 add_filter( 'get_avatar_data', function ( $args, $id_or_email ) {
 	$user = false;
