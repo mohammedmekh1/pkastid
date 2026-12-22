@@ -2,7 +2,7 @@
 Theme Name: Plastid Child
 Description: قالب فرعي لمنصة plastid.net مبني على جنة.
 Template: jannah-theme/jannah
-Version: 1.7.1
+Version: 1.8.0
 Text Domain: plastid-child
 */
 @font-face{font-family:'Plastid Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;}
@@ -19,15 +19,11 @@ Text Domain: plastid-child
   --pl-font:'Plastid Arabic',Tahoma,sans-serif;
 }
 html body, body h1, body h2, body h3, body h4, body h5, body h6, body .logo-text, body .the-subtitle,
-body #main-nav .main-menu > ul > li > a, body blockquote p, body input, body button, body textarea, body .button{font-family:var(--pl-font);}
+body blockquote p, body input, body button, body textarea, body .button{font-family:var(--pl-font);}
 body{background-color:var(--pl-paper);color:var(--base-color);}
 a:focus-visible, button:focus-visible, input:focus-visible{outline:3px solid var(--pl-accent);outline-offset:2px;}
 
 /* ===== الترويسة ===== */
-html body #theme-header{--main-nav-primary-color:#0d5c63;}
-#theme-header .logo-text{color:var(--brand-color);font-weight:700;}
-@media (min-width:992px){html body #theme-header #logo{margin-left:24px;}}
-html body #main-nav .main-menu > ul > li > a{font-size:17px;font-weight:500;}
 
 /* ===== البطاقات ===== */
 body .mag-box .container-wrapper, body .mag-box.content-only{border-color:var(--pl-line);}
@@ -84,8 +80,6 @@ body.single #related-posts{border-color:var(--pl-line);border-radius:12px;}
 
 @media (max-width:767px){
   body.single .entry-content > p:first-of-type:not(:empty){font-size:18px;}
-  body #theme-header #mobile-search-icon, body #theme-header .mobile-component_search{margin-inline-start:14px;}
-  body #mobile-header-components-area_2{gap:14px;}
 }
 body.home .big-posts-box .posts-items li .post-thumb{height:auto !important;min-height:0 !important;}
 body.home .big-posts-box .posts-items{align-items:start;}
@@ -137,13 +131,6 @@ body .entry-content blockquote:before, body .entry-content blockquote:after, bod
 body .mag-box-title h3:before, body .mag-box-title h3:after, body .the-global-title:before, body .the-global-title:after,
 body .comment-reply-title:before, body .widget-title .the-subtitle:before{background-color:var(--brand-color) !important;border-color:var(--brand-color) !important;}
 
-/* الهيدر: بلا مربع لوني عند المرور أو للصفحة الحالية */
-html body #theme-header .main-menu .menu > li > a, html body #theme-header .main-menu .menu > li:hover > a,
-html body #theme-header .main-menu .menu > li.tie-current-menu > a, html body #theme-header .main-menu .menu > li.current-menu-item > a{background:transparent !important;box-shadow:none !important;}
-html body #theme-header .main-menu .menu > li > a:before, html body #theme-header .main-menu .menu > li > a:after,
-html body #theme-header .main-menu .menu > li:before, html body #theme-header .main-menu .menu > li:after{display:none !important;}
-html body #theme-header .main-menu .menu > li:hover > a, html body #theme-header .main-menu .menu > li.tie-current-menu > a,
-html body #theme-header .main-menu .menu > li.tie-current-menu > a *{color:var(--brand-color) !important;}
 
 /* التذييل: أعمدة متوازية */
 body #footer .footer-widget-area .tie-row{display:flex;flex-wrap:wrap;align-items:flex-start;}
@@ -162,7 +149,7 @@ body #footer .wp-block-spacer, body #footer .widget p:empty{display:none;}
 html body.home #content{margin-top:0 !important;padding-top:0 !important;}
 body.home #tie-block_1099{width:100%;margin:0 0 40px !important;}
 body.home #tie-block_1099 .container, body.home #tie-block_1099 .slider-area-inner{max-width:none !important;width:100% !important;margin:0 !important;padding:0 !important;}
-body.home #tie-block_1099 .tie-slick-slider .slide, body.home #tie-block_1099 .main-slider-inner, body.home #tie-block_1099 .tie-slick-slider{height:calc(100vh - 148px) !important;height:calc(100svh - 148px) !important;max-height:none !important;min-height:420px;}
+body.home #tie-block_1099 .tie-slick-slider .slide, body.home #tie-block_1099 .main-slider-inner, body.home #tie-block_1099 .tie-slick-slider{height:calc(100vh - 120px) !important;height:calc(100svh - 120px) !important;max-height:none !important;min-height:420px;}
 body.home #tie-block_1099 .slide{border-radius:0 !important;background-size:cover;background-position:center;}
 body.home #tie-block_1099 .thumb-content{max-width:1170px;margin-inline:auto;padding-inline:20px;}
 html body.home.border-layout #tie-container{margin:0 !important;width:100% !important;}
@@ -177,10 +164,8 @@ body #footer .wp-block-social-links a{width:auto;height:auto;}
 body #footer .widget li.wp-social-link{font-size:inherit;margin:0 !important;}
 @media (max-width:991px){body #footer .footer-widget-area .tie-row > div{width:100%;margin-bottom:12px;}}
 body.rtl #footer ul.wp-block-categories, body.rtl #footer ul.wp-block-categories li{direction:rtl !important;float:none !important;width:100% !important;text-align:right !important;}
-/* مقاس الشعار ومحاذاة روابط التصنيفات */
-html body #theme-header #logo img{width:auto !important;height:56px !important;max-height:56px !important;}
+/* محاذاة روابط التصنيفات */
 html body.rtl #footer .wp-block-categories li a{float:none !important;display:inline-block !important;}
-@media (max-width:991px){html body #theme-header #logo img{height:48px !important;max-height:48px !important;}}
 /* ===== 1.5: عنوان متوسط وصورة الكاتب ===== */
 /* شريط العناوين */
 body .mag-box-title h3, body .the-global-title h3, body .the-global-title, body .widget-title{border-color:var(--brand-color) !important;}
@@ -194,6 +179,4 @@ body.single .fullwidth-entry-title .single-post-meta{display:none !important;}
 
 body.single .fullwidth-entry-title .fullwidth-entry-title-wrapper{height:auto !important;min-height:0 !important;display:block !important;padding-bottom:0 !important;}
 body.single .fullwidth-entry-title .entry-header-outer{padding:0 !important;margin:0 !important;}
-/* هيدر المخطط 3: هامش حول الشعار */
-@media (min-width:992px){html body #theme-header #logo{margin-top:16px !important;margin-bottom:16px !important;}}
-@media (max-width:991px){html body.home #tie-block_1099 .tie-slick-slider .slide, html body.home #tie-block_1099 .main-slider-inner, html body.home #tie-block_1099 .tie-slick-slider{height:calc(100svh - 93px) !important;}}
+@media (max-width:991px){html body.home #tie-block_1099 .tie-slick-slider .slide, html body.home #tie-block_1099 .main-slider-inner, html body.home #tie-block_1099 .tie-slick-slider{height:calc(100svh - 80px) !important;}}
