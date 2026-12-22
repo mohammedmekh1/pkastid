@@ -171,3 +171,14 @@ add_filter( 'the_content', function ( $content ) {
 		. esc_html( $ar ? 'نسخ الرابط' : 'Copy link' ) . '</button></div>';
 	return $content . $html;
 }, 20 );
+
+/* التعليقات على المقالات معطلة. */
+add_filter( 'comments_open', function ( $open, $post_id ) {
+	return 'post' === get_post_type( $post_id ) ? false : $open;
+}, 20, 2 );
+add_filter( 'comments_array', function ( $comments, $post_id ) {
+	return 'post' === get_post_type( $post_id ) ? array() : $comments;
+}, 20, 2 );
+add_filter( 'get_comments_number', function ( $count, $post_id ) {
+	return 'post' === get_post_type( $post_id ) ? 0 : $count;
+}, 20, 2 );

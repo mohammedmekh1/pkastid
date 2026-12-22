@@ -2,7 +2,7 @@
 Theme Name: Plastid Child
 Description: قالب فرعي لمنصة plastid.net مبني على جنة.
 Template: jannah-theme/jannah
-Version: 1.3.0
+Version: 1.4.1
 Text Domain: plastid-child
 */
 @font-face{font-family:'Plastid Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;}
@@ -179,3 +179,66 @@ body.single #respond textarea{height:120px;}
   body.single #related-posts .related-item .post-title{margin:0;}
   body.single #related-posts .related-item .post-thumb img{aspect-ratio:4/3;}
 }
+
+/* ===== 1.4: ملاحظات التحرير ===== */
+/* أيقونة الساعة لا تلتصق بالتاريخ */
+body .post-meta .date.tie-icon:before, body .post-meta .meta-reading-time .tie-icon-bookmark{margin-inline-end:7px !important;}
+/* صفحة المقال بلا تاريخ ولا أيقونته */
+body.single .single-post-meta .date, body.single #related-posts .post-meta{display:none !important;}
+
+/* الاقتباس */
+body .entry-content blockquote, body .entry-content .wp-block-quote{background:var(--pl-paper) !important;color:#1f2a2c !important;border:0 !important;border-inline-start:4px solid var(--brand-color) !important;border-radius:8px;padding:22px 24px !important;margin:30px 0 !important;text-align:start;}
+body .entry-content blockquote *{color:#1f2a2c !important;font-style:normal !important;}
+body .entry-content blockquote p{font-size:19px;line-height:1.95;font-weight:500;margin:0 0 8px;}
+body .entry-content blockquote p:last-child{margin-bottom:0;}
+body .entry-content blockquote:before, body .entry-content blockquote:after, body .entry-content .wp-block-quote:before{display:none !important;}
+
+/* شريط العناوين بلون الهوية */
+body .mag-box-title h3:before, body .mag-box-title h3:after, body .the-global-title:before, body .the-global-title:after,
+body .comment-reply-title:before, body .widget-title .the-subtitle:before{background-color:var(--brand-color) !important;border-color:var(--brand-color) !important;}
+
+/* الهيدر: بلا مربع لوني عند المرور أو للصفحة الحالية */
+html body #theme-header .main-menu .menu > li > a, html body #theme-header .main-menu .menu > li:hover > a,
+html body #theme-header .main-menu .menu > li.tie-current-menu > a, html body #theme-header .main-menu .menu > li.current-menu-item > a{background:transparent !important;box-shadow:none !important;}
+html body #theme-header .main-menu .menu > li > a:before, html body #theme-header .main-menu .menu > li > a:after,
+html body #theme-header .main-menu .menu > li:before, html body #theme-header .main-menu .menu > li:after{display:none !important;}
+html body #theme-header .main-menu .menu > li:hover > a, html body #theme-header .main-menu .menu > li.tie-current-menu > a,
+html body #theme-header .main-menu .menu > li.tie-current-menu > a *{color:var(--brand-color) !important;}
+
+/* التذييل: أعمدة متوازية */
+body #footer .footer-widget-area .tie-row{display:flex;flex-wrap:wrap;align-items:flex-start;}
+body #footer .footer-widget-area .tie-row > div{text-align:start;}
+body #footer .container-wrapper.widget{margin:0 0 14px !important;padding:0 !important;}
+body #footer .widget h1, body #footer .widget h2, body #footer .widget h3, body #footer .widget h4, body #footer .widget-title{font-size:18px !important;line-height:1.6 !important;margin:0 0 14px !important;padding:0 !important;text-align:start !important;}
+body #footer .widget ul, body #footer .widget ol{margin:0 !important;padding:0 !important;list-style:none;text-align:start !important;}
+body #footer .widget li{padding:0 !important;margin:0 0 10px !important;border:0 !important;text-align:start !important;font-size:15px;line-height:1.7;}
+body #footer .widget li a{padding:0 !important;}
+body #footer .widget p{margin:0 0 10px;font-size:15px;line-height:1.9;text-align:start !important;}
+body #footer .wp-block-social-links{justify-content:flex-start !important;gap:10px;margin:0 !important;}
+body #footer .wp-block-social-links li{margin:0 !important;}
+body #footer .wp-block-spacer, body #footer .widget p:empty{display:none;}
+
+/* السلايدر يملأ الشاشة */
+html body.home #content{margin-top:0 !important;padding-top:0 !important;}
+body.home #tie-block_1099{width:100%;margin:0 0 40px !important;}
+body.home #tie-block_1099 .container, body.home #tie-block_1099 .slider-area-inner{max-width:none !important;width:100% !important;margin:0 !important;padding:0 !important;}
+body.home #tie-block_1099 .tie-slick-slider .slide, body.home #tie-block_1099 .main-slider-inner, body.home #tie-block_1099 .tie-slick-slider{height:calc(100vh - 90px) !important;height:calc(100svh - 90px) !important;max-height:none !important;min-height:420px;}
+body.home #tie-block_1099 .slide{border-radius:0 !important;background-size:cover;background-position:center;}
+body.home #tie-block_1099 .thumb-content{max-width:1170px;margin-inline:auto;padding-inline:20px;}
+html body.home.border-layout #tie-container{margin:0 !important;width:100% !important;}
+html body.home.border-layout #tie-wrapper{width:100% !important;max-width:100% !important;}
+html body.home.border-layout:before, html body.home.border-layout:after, html body.home .border-layout:before{display:none !important;}
+body.home .section-item.is-first-section{padding-top:0 !important;}
+body.home .section-item.is-first-section > div, body.home .section-item.is-first-section{overflow:visible;}
+body.home #tie-block_1099{width:100vw !important;max-width:100vw !important;margin-inline:calc(50% - 50vw) !important;}
+body #footer .widget:has(> p.wp-block-paragraph:empty){display:none !important;}
+body #footer .wp-block-social-links a, body #footer .wp-block-social-links svg{width:22px;height:22px;}
+body #footer .wp-block-social-links a{width:auto;height:auto;}
+body #footer .widget li.wp-social-link{font-size:inherit;margin:0 !important;}
+@media (max-width:991px){body #footer .footer-widget-area .tie-row > div{width:100%;margin-bottom:12px;}}
+body.rtl #footer ul.wp-block-categories, body.rtl #footer ul.wp-block-categories li{direction:rtl !important;float:none !important;width:100% !important;text-align:right !important;}
+/* مقاس الشعار ومحاذاة روابط التصنيفات */
+html body #theme-header #logo img{width:auto !important;height:56px !important;max-height:56px !important;}
+html body #theme-header #logo{margin-top:8px !important;margin-bottom:8px !important;}
+html body.rtl #footer .wp-block-categories li a{float:none !important;display:inline-block !important;}
+@media (max-width:991px){html body #theme-header #logo img{height:48px !important;max-height:48px !important;}}
